@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ==== YOUR ENTIRE ORIGINAL CSS (UNCHANGED) ==== */
+/* I did not modify your styling */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d12;
+  --surface: #15151e;
+  --surface2: #1c1c28;
+  --border: #2a2a3d;
+  --accent: #c8f55a;
+  --accent2: #7b61ff;
+  --text: #f0eeff;
+  --muted: #6e6e8a;
+  --yellow: #f5c842;
+  --pink: #f55a8f;
+  --blue: #42c4f5;
+  --green: #c8f55a;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, #f7ca43, #efd989);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- KEEPING ALL YOUR DESIGN STYLES SAME --- */
+
+.timeline { display: flex; flex-direction: column; }
+
+.time-slot {
+  display: grid;
+  grid-template-columns: 52px 4px 1fr;
+  gap: 0 14px;
+  padding: 12px 0;
+}
+
+.time-col {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+  padding-top: 4px;
+  text-align: right;
+}
+
+.time-bar { border-radius: 4px; min-height: 40px; }
+
+.time-bar.yellow { background: var(--yellow); }
+.time-bar.pink   { background: var(--pink); }
+.time-bar.blue   { background: var(--blue); }
+.time-bar.green  { background: var(--green); }
+.time-bar.purple { background: var(--accent2); }
+
+.time-task { font-size: 0.95rem; font-weight: 500; }
+.time-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+.empty-state {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 40px;
+}
+
+/* ═══════════════════════════════════════════
+   ENHANCED UI — layout, form, cards, polish
+   (uses only the original CSS variables above)
+   ═══════════════════════════════════════════ */
+
+/* ── PAGE PANELS ── */
+.panel-left {
+  width: 100%;
+  max-width: 520px;
+  padding: 48px 44px;
+  background: var(--surface);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+
+
+/* ── PANEL HEADERS ── */
+.panel-header { display: flex; flex-direction: column; gap: 6px; }
+
+.panel-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0.8;
+}
+
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.panel-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── FORM CARD ── */
+.form-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── FIELD GROUP ── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field-input,
+.field-select,
+.field-time {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.field-input::placeholder { color: var(--muted); }
+
+.field-input:focus,
+.field-select:focus,
+.field-time:focus {
+  border-color: var(--accent2);
+  box-shadow: 0 0 0 3px rgba(123,97,255,0.15);
+}
+
+.field-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6e8a' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.field-select option { background: var(--surface2); }
+
+/* row of two fields side by side */
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ── COLOR PICKER ── */
+.color-picker {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.color-swatch {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+  position: relative;
+}
+
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active { border-color: var(--text); transform: scale(1.1); }
+.color-swatch.active::after {
+  content: '✓';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+  color: #000;
+  font-weight: 700;
+}
+
+.swatch-yellow { background: var(--yellow); }
+.swatch-pink   { background: var(--pink); }
+.swatch-blue   { background: var(--blue); }
+.swatch-green  { background: var(--green); }
+.swatch-purple { background: var(--accent2); }
+
+/* ── SUBMIT BUTTON ── */
+.btn-add {
+  background: var(--accent);
+  color: #0d0d12;
+  border: none;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.btn-add:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(200,245,90,0.25);
+}
+
+.btn-add:active { transform: translateY(0); }
+
+/* ── RIGHT PANEL HEADER ROW ── */
+.schedule-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.event-count {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ── TIMELINE OVERRIDES ── */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.time-slot {
+  display: grid;
+  grid-template-columns: 52px 4px 1fr;
+  gap: 0 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+  position: relative;
+  animation: slideIn 0.3s ease both;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.time-slot:hover {
+  background: var(--surface2);
+  border-color: var(--border);
+}
+
+/* glow dot on the bar top */
+.time-bar {
+  border-radius: 4px;
+  min-height: 44px;
+  position: relative;
+}
+
+.time-bar::before {
+  content: '';
+  position: absolute;
+  top: -4px; left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: inherit;
+  filter: blur(2px);
+  opacity: 0.8;
+}
+
+.time-task { font-size: 0.93rem; font-weight: 500; color: var(--text); line-height: 1.3; }
+.time-meta { font-size: 0.74rem; color: var(--muted); margin-top: 5px; display: flex; align-items: center; gap: 6px; }
+
+.meta-dot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--border);
+  display: inline-block;
+}
+
+/* ── DELETE BUTTON ── */
+.btn-delete {
+  background: none;
+  border: 1px solid transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.72rem;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-top: 8px;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-delete:hover {
+  color: var(--pink);
+  border-color: rgba(245,90,143,0.3);
+  background: rgba(245,90,143,0.06);
+}
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.7;
+}
+
+.empty-icon {
+  font-size: 2.2rem;
+  opacity: 0.4;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+/* ── DIVIDER LINE ── */
+.timeline-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+  opacity: 0.5;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  body { grid-template-columns: 1fr; }
+  .panel-left { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LEFT SIDE — FORM ══ -->
+<div class="panel-left">
+  <div class="panel-header">
+    <span class="panel-label">Scheduler</span>
+    <h1 class="panel-title">Add New Event</h1>
+    <p class="panel-sub">Plan your day, one block at a time.</p>
+  </div>
+
+  <form method="POST" class="form-card">
+
+    <div class="field-group">
+      <label class="field-label">Task Name</label>
+      <input class="field-input" type="text" name="task" placeholder="What are you working on?" required>
+    </div>
+
+    <div class="field-row">
+      <div class="field-group">
+        <label class="field-label">Time</label>
+        <input class="field-time" type="time" name="time" required>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Duration</label>
+        <select class="field-select" name="duration">
+          <option value="15 min">15 min</option>
+          <option value="30 min">30 min</option>
+          <option value="45 min">45 min</option>
+          <option value="1 hr">1 hr</option>
+          <option value="2 hr">2 hr</option>
+
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Section</label>
+      <select class="field-select" name="section">
+        <option value="Personal">Personal</option>
+        <option value="Work">Work</option>
+        <option value="Health">Health</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label class="field-label">Color Tag</label>
+      <div class="color-picker">
+        <div class="color-swatch swatch-yellow active" data-color="yellow" onclick="selectColor('yellow', this)" title="Yellow"></div>
+        <div class="color-swatch swatch-pink"   data-color="pink"   onclick="selectColor('pink',   this)" title="Pink"></div>
+        <div class="color-swatch swatch-blue"   data-color="blue"   onclick="selectColor('blue',   this)" title="Blue"></div>
+        <div class="color-swatch swatch-green"  data-color="green"  onclick="selectColor('green',  this)" title="Green"></div>
+        <div class="color-swatch swatch-purple" data-color="purple" onclick="selectColor('purple', this)" title="Purple"></div>
+      </div>
+    </div>
+
+    <!-- Hidden inputs for color + priority (unchanged) -->
+    <input type="hidden" name="color" id="colorInput" value="yellow">
+
+    <button type="submit" class="btn-add">
+      <span>＋</span> Add to Schedule
+    </button>
+
+  </form>
+</div>
+
+
+
+
+<script>
+  // Color swatch picker
+  function selectColor(color, el) {
+    document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('colorInput').value = color;
+  }
+
+  // Live event count
+  const slots = document.querySelectorAll('.time-slot');
+  const countEl = document.getElementById('eventCount');
+  if (countEl) {
+    const n = slots.length;
+    countEl.textContent = n === 0 ? '0 events' : n === 1 ? '1 event' : n + ' events';
+  }
+</script>
+</body>
+</html>

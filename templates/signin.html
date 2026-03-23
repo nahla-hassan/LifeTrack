@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #e8eaf0;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      padding: 60px;
+      gap: 60px;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .image-side {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .image-side img {
+      max-width: 300px;
+      width: 100%;
+      object-fit: contain;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .create-account {
+      font-size: 0.9rem;
+      color: #333;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .backto {
+      font-size: 0.9rem;
+      color: #333;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .form-side { flex: 1; min-width: 280px; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 36px;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid #ddd;
+      margin-bottom: 28px;
+      padding-bottom: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .field:focus-within { border-color: #5b9bd5; }
+
+    .field .icon {
+      font-size: 1rem;
+      color: #aaa;
+      margin-right: 10px;
+    }
+
+    .field input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 0.95rem;
+      font-family: 'Nunito', sans-serif;
+      color: #333;
+      background: transparent;
+    }
+
+    .field input::placeholder { color: #bbb; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: #5b9bd5;
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      font-size: 0.88rem;
+      color: #555;
+    }
+
+    .btn-login {
+      background: #ffc800;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 52px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      display: block;
+      margin-bottom: 32px;
+    }
+
+    .btn-login:hover { background: #4a87c0; transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-row span {
+      font-size: 0.88rem;
+      color: #555;
+      white-space: nowrap;
+    }
+
+    .social-btn {
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 700;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .social-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .fb { background: #3b5998; }
+    .tw { background: #1da1f2; }
+    .gg { background: #db4437; }
+
+    @media (max-width: 640px) {
+      .card { flex-direction: column; padding: 40px 28px; gap: 30px; }
+      .image-side img { max-width: 200px; }
+    }
+    .error-box{
+      background:#ffe5e5;
+      color:#b00020;
+      padding:10px 14px;
+      border-radius:8px;
+      margin-bottom:16px;
+      font-size:14px;
+      border:1px solid #ffb3b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="image-side">
+      <img
+        src="{{ url_for('static', filename='assets/img/Sign_in.png') }}"
+        alt="Person working illustration"
+      />
+      <a class="create-account" href="{{ url_for('signup') }}">Create an account</a>
+      <a class="backto" href="{{ url_for('home') }}">Back To Home</a>
+
+    </div>
+
+    <div class="form-side">
+        <h1>Sign In</h1>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div style="color:red;">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% if error %}
+        <div class="error-box">
+          {{ error }}
+        </div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('signin') }}">
+
+            <div class="field">
+            <span class="icon">&#128231;</span>
+            <input type="email" name="email" placeholder="Email" required />
+            </div>
+
+            <div class="field">
+            <span class="icon">&#128274;</span>
+            <input type="password" name="password" placeholder="Password" required />
+            </div>
+
+
+
+            <div class="checkbox-row">
+            <input type="checkbox" id="remember" />
+            <label for="remember">Remember me</label>
+            </div>
+
+            <button type="submit" class="btn-login">Log in</button>
+
+        </form>
+
+        </div>
+  </div>
+</body>
+</html>

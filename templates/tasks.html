@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Task</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --yellow-dark: #7a5c00;
+      --yellow-mid: #c89a00;
+      --yellow-light: #ffe97a;
+      --yellow-pale: #fff8d6;
+      --black: #1a1100;
+      --white: #fffef8;
+      --shadow: rgba(90, 60, 0, 0.25);
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #3d2e00 0%, #7a5800 25%, #c89800 55%, #ffe066 80%, #fff5a0 100%);
+      font-family: 'DM Sans', sans-serif;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative blobs */
+    body::before {
+      content: '';
+      position: fixed;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,230,80,0.18) 0%, transparent 70%);
+      top: -150px; left: -150px;
+      pointer-events: none;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(80,40,0,0.22) 0%, transparent 70%);
+      bottom: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .card {
+      background: rgba(255, 252, 230, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 3rem 3.5rem;
+      width: 100%;
+      max-width: 520px;
+      box-shadow:
+        0 8px 40px rgba(90,60,0,0.22),
+        0 2px 0 rgba(255,220,60,0.6) inset,
+        0 -2px 0 rgba(100,70,0,0.15) inset;
+      border: 1.5px solid rgba(200,154,0,0.35);
+      position: relative;
+      animation: slideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Gold stripe accent */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 10%; right: 10%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #c89a00, #ffe566, #c89a00, transparent);
+      border-radius: 0 0 4px 4px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2.2rem;
+    }
+
+    .header .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px; height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #c89a00, #ffe566);
+      box-shadow: 0 4px 18px rgba(180,130,0,0.35);
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+
+    .header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--black);
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+
+    .header p {
+      margin-top: 0.4rem;
+      color: #6b4f00;
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #5a3c00;
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid rgba(160,110,0,0.3);
+      border-radius: 12px;
+      background: rgba(255, 248, 200, 0.55);
+      color: var(--black);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #c89a00;
+      background: rgba(255, 252, 220, 0.85);
+      box-shadow: 0 0 0 3px rgba(200,154,0,0.18);
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: #b08030;
+      opacity: 0.7;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    /* Type selector pills */
+    .type-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.6rem;
+    }
+
+    .type-pill {
+      position: relative;
+    }
+
+    .type-pill input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0; height: 0;
+    }
+
+    .type-pill label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1rem;
+      border: 1.5px solid rgba(160,110,0,0.28);
+      border-radius: 12px;
+      background: rgba(255,248,200,0.45);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+      color: #5a3c00;
+      transition: all 0.18s;
+      user-select: none;
+    }
+
+    .type-pill input:checked + label {
+      background: linear-gradient(135deg, #c89a00, #ffe566);
+      border-color: #c89a00;
+      color: var(--black);
+      font-weight: 600;
+      box-shadow: 0 3px 12px rgba(180,130,0,0.3);
+    }
+
+    .type-pill label:hover {
+      border-color: #c89a00;
+      background: rgba(255,240,150,0.5);
+    }
+
+    .type-pill .emoji { font-size: 1rem; }
+
+    /* Priority slider */
+    .priority-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    input[type="range"] {
+      flex: 1;
+      -webkit-appearance: none;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #c89a00 var(--val, 60%), rgba(160,110,0,0.2) var(--val, 60%));
+      outline: none;
+      border: none;
+      padding: 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #c89a00, #ffe566);
+      box-shadow: 0 2px 8px rgba(180,130,0,0.4);
+      cursor: pointer;
+      border: 2px solid white;
+    }
+
+    .priority-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #7a5c00;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* Submit */
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #7a5c00 0%, #c89a00 50%, #ffe566 100%);
+      color: var(--black);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(120,85,0,0.35), 0 1px 0 rgba(255,240,120,0.5) inset;
+      transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(120,85,0,0.42), 0 1px 0 rgba(255,240,120,0.5) inset;
+      filter: brightness(1.06);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+      filter: brightness(0.96);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(160,110,0,0.25), transparent);
+      margin: 1.5rem 0;
+    }
+
+    select option { background: #fffde0; }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .card { padding: 2rem 1.5rem; }
+      .type-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header">
+      <div class="icon">✦</div>
+      <h1>Add New Task</h1>
+      <p>Capture it before it slips away</p>
+    </div>
+
+    <form action="{{ url_for('add_task') }}" method="POST"><
+
+      <!-- Task Name -->
+      <div class="form-group">
+        <label for="task">Task Name</label>
+        <input type="text" id="task" name="title" placeholder="What needs to be done?" required />
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Task Type -->
+      <div class="form-group" >
+        <label>Task Type</label>
+        <div class="type-grid">
+          <div class="type-pill">
+            <input type="radio" name="category" id="personal" value="Personal" checked />
+            <label for="personal"><span class="emoji">🙋</span> Personal</label>
+          </div>
+          <div class="type-pill">
+            <input type="radio" name="category" id="work" value="Work" />
+            <label for="work"><span class="emoji">💼</span> Work</label>
+          </div>
+          <div class="type-pill">
+            <input type="radio" name="category" id="health" value="Health" />
+            <label for="health"><span class="emoji">🏃</span> Health</label>
+          </div>
+          <div class="type-pill">
+            <input type="radio" name="category" id="urgent" value="Urgent" />
+            <label for="urgent"><span class="emoji">🔥</span> Urgent</label>
+          </div>
+        </div>
+      </div>
+
+      <input type="number" name="focus_hours" step="0.5" placeholder="Focus hours">
+
+      
+
+      <button type="submit" class="submit-btn" >Add Task →</button>
+    </form>
+  </div>
+
+
+</body>
+</html>

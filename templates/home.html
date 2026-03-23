@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="" />
+        <meta name="author" content="" />
+        <title>Life Track</title>
+        <!-- Favicon-->
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='assets/favicon.ico') }}" />
+        <!-- Font Awesome -->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+        <!-- Google fonts -->
+        <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css?family=Roboto+Slab:400,100,300,700" rel="stylesheet" />
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <!-- Bootstrap CSS -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Theme CSS -->
+        <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+    </head>
+    <body id="page-top">
+        <!-- Navigation-->
+        <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+            <div class="container">
+                <a class="navbar-brand logo-text" href="#page-top">Life Track</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    Menu
+                    <i class="fas fa-bars ms-1"></i>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarResponsive">
+                    <ul class="navbar-nav text-uppercase ms-auto py-4 py-lg-0">
+                        <li class="nav-item"><a class="btn btn-primary" href="#services">Services</a></li>
+                        <li class="nav-item"><a class="btn btn-primary" href="#about">About</a></li>
+                        <li class="nav-item"><a class="btn btn-primary" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <!-- Masthead-->
+        <header class="masthead">
+            <div class="container">
+                <div class="masthead-subheading">Welcome Life Track...</div>
+                <div class="masthead-heading text-uppercase">It's Nice To Meet You</div>
+                <a class="btn btn-primary btn-xl text-uppercase" href="{{ url_for('signin') }}">Sign In</a>
+            </div>
+        </header>
+        <!-- Services-->
+        <section class="page-section" id="services">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">Services</h2>
+                    <h3 class="section-subheading text-muted">Organize your day. Achieve your goals.</h3>
+                </div>
+                <div class="row text-center">
+                    
+                    <div class="col-md-4">
+                        <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-tasks fa-stack-1x fa-inverse"></i>
+                        </span>
+                        <h4 class="my-3">Task Management</h4>
+                        <p class="text-muted">
+                            Create, edit, and organize your daily tasks efficiently. 
+                            Track your progress and stay focused throughout the day.
+                        </p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-calendar-alt fa-stack-1x fa-inverse"></i>
+                        </span>
+                        <h4 class="my-3">Smart Scheduling</h4>
+                        <p class="text-muted">
+                            Plan your day with time-based scheduling. 
+                            Set reminders and never miss important activities.
+                        </p>
+                    </div>
+
+                    <div class="col-md-4">
+                        <span class="fa-stack fa-4x">
+                            <i class="fas fa-circle fa-stack-2x text-primary"></i>
+                            <i class="fas fa-chart-line fa-stack-1x fa-inverse"></i>
+                        </span>
+                        <h4 class="my-3">Productivity Tracking</h4>
+                        <p class="text-muted">
+                            Analyze your daily productivity with simple insights 
+                            and improve your time management skills.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+                
+        <!-- About-->
+        <section class="page-section" id="about">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">About</h2>
+                    <h3 class="section-subheading text-muted">
+                        Helping you organize your day and achieve more.
+                    </h3>
+                </div>
+
+                <ul class="timeline">
+
+                    <li>
+                        <div class="timeline-image">
+                            <img class="rounded-circle img-fluid" src="{{ url_for('static', filename='assets/img/about/1.jpg') }}" alt="..." />
+                        </div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>Our Idea</h4>
+                                <h4 class="subheading">Why We Started</h4>
+                            </div>
+                            <div class="timeline-body">
+                                <p class="text-muted">
+                                    Daily Planner was created to help individuals manage their time 
+                                    effectively. We noticed that many people struggle to organize 
+                                    their daily tasks and stay productive.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="timeline-inverted">
+                        <div class="timeline-image">
+                            <img class="rounded-circle img-fluid" src="{{ url_for('static', filename='assets/img/about/2.jpg') }}" alt="..." />
+                        </div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>Our Mission</h4>
+                                <h4 class="subheading">Simple & Smart Planning</h4>
+                            </div>
+                            <div class="timeline-body">
+                                <p class="text-muted">
+                                    Our mission is to provide a simple, clean, and effective 
+                                    platform where users can create tasks, schedule activities, 
+                                    and track their daily progress easily.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li>
+                        <div class="timeline-image">
+                            <img class="rounded-circle img-fluid" src="{{ url_for('static', filename='assets/img/about/3.jpg') }}" alt="..." />
+                        </div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>What We Offer</h4>
+                                <h4 class="subheading">Productivity Tools</h4>
+                            </div>
+                            <div class="timeline-body">
+                                <p class="text-muted">
+                                    From task management and reminders to productivity tracking, 
+                                    our Daily Planner helps users stay focused, organized, 
+                                    and motivated throughout the day.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="timeline-inverted">
+                        <div class="timeline-image">
+                            <img class="rounded-circle img-fluid" src="{{ url_for('static', filename='assets/img/about/4.jpg') }}" alt="..." />
+                        </div>
+                        <div class="timeline-panel">
+                            <div class="timeline-heading">
+                                <h4>Our Vision</h4>
+                                <h4 class="subheading">Building Better Habits</h4>
+                            </div>
+                            <div class="timeline-body">
+                                <p class="text-muted">
+                                    We aim to continuously improve the planner with smart features 
+                                    like goal tracking, habit monitoring, and insightful analytics 
+                                    to help users build better daily routines.
+                                </p>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li class="timeline-inverted">
+                        <div class="timeline-image">
+                            <h4>
+                                Start
+                                <br />
+                                Planning
+                                <br />
+                                Today!
+                            </h4>
+                        </div>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+        
+        <!-- Contact-->
+        <section class="page-section" id="contact">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-heading text-uppercase">Get In Touch</h2>
+                    <h3 class="section-subheading text-muted">
+                        Have questions, suggestions, or feedback? We'd love to hear from you.
+                    </h3>
+                </div>
+
+                <form method="POST" action="/contact">
+                    <div class="row align-items-stretch mb-5">
+
+                        <div class="col-md-6">
+
+                            <div class="form-group">
+                                <input class="form-control" name="name" type="text" 
+                                    placeholder="Your Name *" required />
+                            </div>
+
+                            <div class="form-group">
+                                <input class="form-control" name="email" type="email" 
+                                    placeholder="Your Email *" required />
+                            </div>
+
+                            <div class="form-group mb-md-0">
+                                <input class="form-control" name="subject" type="text" 
+                                    placeholder="Subject (Suggestion / Support / Feedback)" required />
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group form-group-textarea mb-md-0">
+                                <textarea class="form-control" name="message" rows="6"
+                                        placeholder="Write your message here..." required></textarea>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-primary btn-xl text-uppercase" type="submit">
+                            Send Feedback
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+        <!-- Footer-->
+        <footer class="footer py-4">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-4 text-lg-start">Copyright &copy; Your Website 2023</div>
+                    <div class="col-lg-4 my-3 my-lg-0">
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a class="link-dark text-decoration-none me-3" href="#!">Privacy Policy</a>
+                        <a class="link-dark text-decoration-none" href="#!">Terms of Use</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <!-- Core theme JS-->
+        <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+        
+        <script src="https://cdn.startbootstrap.com/sb-forms-latest.js"></script>
+    </body>
+</html>

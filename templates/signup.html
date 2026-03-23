@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      display: flex;
+      align-items: center;
+      padding: 60px 60px 60px 60px;
+      gap: 60px;
+      max-width: 860px;
+      width: 100%;
+    }
+
+    .form-side { flex: 1; min-width: 280px; }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #1a1a2e;
+      margin-bottom: 36px;
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      border-bottom: 1.5px solid #ddd;
+      margin-bottom: 28px;
+      padding-bottom: 6px;
+      transition: border-color 0.2s;
+    }
+
+    .field:focus-within { border-color: #5b9bd5; }
+
+    .field .icon {
+      font-size: 1rem;
+      color: #aaa;
+      margin-right: 10px;
+    }
+
+    .field input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 0.95rem;
+      font-family: 'Nunito', sans-serif;
+      color: #333;
+      background: transparent;
+    }
+
+    .field input::placeholder { color: #bbb; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 16px; height: 16px;
+      accent-color: #5b9bd5;
+      cursor: pointer;
+    }
+
+    .checkbox-row label {
+      font-size: 0.88rem;
+      color: #555;
+    }
+
+    .checkbox-row a {
+      color: #555;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-register {
+      background: #ffc800;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 40px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-register:hover { background: #4a87c0; transform: translateY(-1px); }
+    .btn-register:active { transform: translateY(0); }
+
+    .already-member {
+      font-size: 0.88rem;
+      color: #333;
+      text-decoration: underline;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .image-side {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-side img {
+      max-width: 320px;
+      width: 100%;
+      object-fit: contain;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 640px) {
+      .card { flex-direction: column; padding: 40px 28px; gap: 30px; }
+      .image-side { order: -1; }
+      .image-side img { max-width: 200px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="form-side">
+        <h1>Sign up</h1>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div style="color:red; margin-bottom:15px;">
+              {% for message in messages %}
+                <p>{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        <form method="POST" action="{{ url_for('signup') }}">
+
+            <div class="field">
+            <span class="icon">&#128100;</span>
+            <input type="text" name="username" placeholder="Your Name" required />
+            </div>
+
+            <div class="field">
+            <span class="icon">&#9993;</span>
+            <input type="email" name="email" placeholder="Your Email" required />
+            </div>
+
+            <div class="field">
+            <span class="icon">&#128274;</span>
+            <input type="password" name="password" placeholder="Password" required />
+            </div>
+
+            <div class="field">
+            <span class="icon">&#128274;</span>
+            <input type="password" name="confirm_password" placeholder="Repeat your password" required />
+            </div>
+
+            <div class="checkbox-row">
+            <input type="checkbox" id="terms" required />
+            <label for="terms">I agree all statements in <a href="#">Terms of service</a></label>
+            </div>
+
+            <div class="actions">
+            <button type="submit" class="btn-register">Register</button>
+            <a class="already-member" href="{{ url_for('signin') }}">I am already member</a>
+            </div>
+
+        </form>
+    </div>
+
+    <div class="image-side">
+      <!-- Desk illustration from unDraw (free, no attribution required) -->
+      <img
+        src="{{ url_for('static', filename='assets/img/Sign_up.png') }}"
+        alt="Workspace illustration"
+        onerror="this.src='https://undraw.co/api/illustrations/undraw_working_from_anywhere_re_8poe?color=5b9bd5'"
+      />
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage Habits</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --yellow: #FFD600;
+      --yellow-light: #FFF176;
+      --yellow-dark: #F9A825;
+      --black: #111111;
+      --white: #FAFAFA;
+      --gray: #888;
+      --border: rgba(0,0,0,0.12);
+    }
+    body {
+      min-height: 100vh;
+      background-color: var(--yellow);
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(255,255,255,0.35) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(249,168,37,0.6) 0%, transparent 45%),
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(0,0,0,0.025) 40px, rgba(0,0,0,0.025) 41px);
+      font-family: 'DM Sans', sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 1.5rem;
+    }
+    .card {
+      width: 100%; max-width: 580px;
+      background: var(--white);
+      border-radius: 4px;
+      border: 2.5px solid var(--black);
+      box-shadow: 8px 8px 0 var(--black);
+      overflow: hidden;
+      animation: pop 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    .card-header {
+      background: var(--black);
+      padding: 1.8rem 2rem 1.6rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .card-header .badge {
+      width: 44px; height: 44px;
+      background: var(--yellow); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .card-header h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem; letter-spacing: 0.06em;
+      color: var(--white); line-height: 1;
+    }
+    .card-header p {
+      font-size: 0.78rem; color: rgba(255,255,255,0.5);
+      margin-top: 0.2rem; font-family: 'DM Mono', monospace; letter-spacing: 0.04em;
+    }
+    .card-body { padding: 2rem; }
+
+    /* Flash messages */
+    .flash { padding: 0.7rem 1rem; border-radius: 4px; border: 2px solid var(--black);
+      font-size: 0.85rem; margin-bottom: 1.2rem; font-family: 'DM Mono', monospace; }
+    .flash.success { background: #d4f7d4; color: #1a5c1a; }
+    .flash.error   { background: #fde0e0; color: #7a0000; }
+
+    /* Add form */
+    .section-label {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gray); margin-bottom: 0.6rem;
+    }
+    .add-form { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 2rem; }
+    .form-row { display: flex; gap: 0.6rem; }
+
+    .add-form input[type="text"] {
+      flex: 1; padding: 0.75rem 1rem;
+      border: 2px solid var(--black); border-radius: 4px;
+      background: var(--yellow-light);
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--black);
+      outline: none; transition: box-shadow 0.15s, background 0.15s;
+    }
+    .add-form input[type="text"]::placeholder { color: #999; }
+    .add-form input[type="text"]:focus { background: #fff; box-shadow: 3px 3px 0 var(--black); }
+
+    .icon-input { max-width: 80px; text-align: center; font-size: 1.2rem !important; }
+
+    /* Days checkboxes */
+    .days-row { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    .day-check { display: none; }
+    .day-label {
+      padding: 0.3rem 0.55rem;
+      border: 2px solid var(--black); border-radius: 4px;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem;
+      cursor: pointer; background: var(--white); color: var(--black);
+      transition: background 0.12s, color 0.12s;
+      user-select: none;
+    }
+    .day-check:checked + .day-label { background: var(--black); color: var(--yellow); }
+
+    .btn-add {
+      padding: 0.75rem 1.3rem;
+      background: var(--yellow); color: var(--black);
+      border: 2px solid var(--black); border-radius: 4px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 0.08em;
+      cursor: pointer; white-space: nowrap;
+      box-shadow: 3px 3px 0 var(--black); transition: transform 0.1s, box-shadow 0.1s;
+      align-self: flex-end;
+    }
+    .btn-add:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--black); }
+    .btn-add:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--black); }
+
+    /* Divider */
+    .divider { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.4rem; }
+    .divider span { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--gray); text-transform: uppercase; white-space: nowrap; }
+    .divider::before, .divider::after { content: ''; flex: 1; height: 1.5px; background: var(--border); }
+
+    /* Habit list */
+    .habit-list { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+    .habit-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--black); border-radius: 4px;
+      background: var(--white); box-shadow: 3px 3px 0 var(--black);
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .habit-item:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--black); }
+    .habit-left { display: flex; align-items: center; gap: 0.75rem; }
+    .habit-icon { font-size: 1.3rem; line-height: 1; }
+    .habit-info { display: flex; flex-direction: column; gap: 0.15rem; }
+    .habit-name { font-size: 0.95rem; font-weight: 600; color: var(--black); }
+    .habit-days { font-size: 0.72rem; font-family: 'DM Mono', monospace; color: var(--gray); }
+    .btn-delete {
+      padding: 0.35rem 0.8rem;
+      background: var(--black); color: var(--yellow);
+      border: 2px solid var(--black); border-radius: 4px;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.05em;
+      text-decoration: none; transition: background 0.15s, color 0.15s;
+      display: inline-block; flex-shrink: 0;
+    }
+    .btn-delete:hover { background: #cc0000; border-color: #cc0000; color: white; }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 2.5rem 1rem; color: #bbb; margin-bottom: 2rem; }
+    .empty-state .empty-icon { font-size: 2.5rem; margin-bottom: 0.6rem; display: block; }
+    .empty-state p { font-size: 0.85rem; font-family: 'DM Mono', monospace; }
+
+    /* Back */
+    .back-row { border-top: 2px solid var(--black); padding-top: 1.2rem; display: flex; justify-content: center; }
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.4rem;
+      background: var(--yellow); color: var(--black);
+      border: 2px solid var(--black); border-radius: 4px;
+      font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem; letter-spacing: 0.08em;
+      text-decoration: none; box-shadow: 3px 3px 0 var(--black);
+      transition: transform 0.1s, box-shadow 0.1s;
+    }
+    .btn-back:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--black); }
+    .btn-back:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--black); }
+
+    @media (max-width: 480px) {
+      .card-body { padding: 1.4rem; }
+      .form-row { flex-direction: column; }
+      .icon-input { max-width: 100%; }
+      .btn-add { align-self: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <div class="card-header">
+    <div class="badge">🔁</div>
+    <div>
+      <h2>Manage Habits</h2>
+      <p>Track · Build · Achieve</p>
+    </div>
+  </div>
+
+  <div class="card-body">
+
+    {# Flash messages #}
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {# ── Add Habit Form ── #}
+    <p class="section-label">New Habit</p>
+    <form class="add-form" method="POST">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Habit name…" required autocomplete="off"/>
+        <input type="text" name="icon" class="icon-input" placeholder="🔥" maxlength="2"/>
+      </div>
+
+      <div>
+        <p class="section-label" style="margin-bottom:0.4rem;">Repeat on days</p>
+        <div class="days-row">
+          {% for day in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}
+            <input class="day-check" type="checkbox" name="days" value="{{ day }}" id="day_{{ day }}"/>
+            <label class="day-label" for="day_{{ day }}">{{ day }}</label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="submit" class="btn-add">+ Add Habit</button>
+    </form>
+
+    <div class="divider"><span>Your Habits</span></div>
+
+    {# ── Habit list from DB ── #}
+    {% if habits %}
+      <div class="habit-list">
+        {% for habit in habits %}
+          <div class="habit-item">
+            <div class="habit-left">
+              <span class="habit-icon">{{ habit.icon if habit.icon else '🔁' }}</span>
+              <div class="habit-info">
+                <span class="habit-name">{{ habit.name }}</span>
+                <span class="habit-days">
+                  {% if habit.days %}
+                    {{ habit.days | join(', ') }}
+                  {% else %}
+                    No days set
+                  {% endif %}
+                </span>
+              </div>
+            </div>
+            <a href="{{ url_for('delete', id=habit.id) }}" class="btn-delete">✕ Delete</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <span class="empty-icon">🌱</span>
+        <p>No habits yet — add one above!</p>
+      </div>
+    {% endif %}
+
+    <div class="back-row">
+      <a href="{{ url_for('user_dashboard') }}" class="btn-back">← Back to Dashboard</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f5c400;
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      padding: 40px 36px 36px;
+      box-shadow: 6px 6px 0px #000;
+      border: 2px solid #000;
+    }
+
+    /* HEADING */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #f5c400;
+      -webkit-text-stroke: 2px #000;
+      letter-spacing: -1px;
+      margin-bottom: 32px;
+      line-height: 1;
+    }
+
+    /* FIELDS */
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #000;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      background: #f9f9f9;
+      border: 2px solid #000;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #000;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      resize: none;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder { color: #aaa; }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #f5c400;
+      box-shadow: 3px 3px 0 #000;
+      background: #fff;
+    }
+
+    textarea { height: 180px; line-height: 1.7; }
+
+    /* TEXT STYLE TOGGLES */
+    .style-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .style-btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 13px;
+      border-radius: 8px;
+      border: 2px solid #000;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .style-btn:hover { background: #f0f0f0; }
+    .style-btn.active-normal { background: #000; color: #fff; }
+    .style-btn.active-amber  { background: #FEF9C3; color: #000; border-color: #d97706; }
+    .style-btn.active-rose   { background: #FFE4E6; color: #000; border-color: #f43f5e; }
+    .style-btn.active-green  { background: #D1FAE5; color: #000; border-color: #10b981; }
+
+    /* BUTTONS ROW */
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid #000;
+      transition: all 0.18s;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-back {
+      background: #fff;
+      color: #000;
+    }
+    .btn-back:hover {
+      background: #f0f0f0;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .btn-add {
+      background: #000;
+      color: #f5c400;
+    }
+    .btn-add:hover {
+      background: #222;
+      box-shadow: 3px 3px 0 #f5c400;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Notes</h1>
+
+    <div class="field">
+      <label>Title</label>
+      <input type="text" placeholder="Note title…" id="note-title"/>
+    </div>
+
+    <div class="field">
+      <label>Description</label>
+      <div class="style-row">
+        <button class="style-btn" onclick="applyStyle('normal', this)">Normal</button>
+        <button class="style-btn" onclick="applyStyle('amber', this)">🟡 Highlight</button>
+        <button class="style-btn" onclick="applyStyle('rose',  this)">🔴 Highlight</button>
+        <button class="style-btn" onclick="applyStyle('green', this)">🟢 Highlight</button>
+      </div>
+      <textarea id="note-desc" placeholder="Write your note here…"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <a href="/" class="btn btn-back">← Back</a>
+      <button class="btn btn-add" id="save-btn" onclick="saveNote()">+ Add Note</button>
+    </div>
+  </div>
+
+  <script>
+    let activeStyle = 'normal';
+
+    const hlColors = {
+      normal: { bg: '#f9f9f9', color: '#000', cls: 'active-normal' },
+      amber:  { bg: '#FEF9C3', color: '#000', cls: 'active-amber'  },
+      rose:   { bg: '#FFE4E6', color: '#000', cls: 'active-rose'   },
+      green:  { bg: '#D1FAE5', color: '#000', cls: 'active-green'  },
+    };
+
+    function applyStyle(style, btn) {
+      document.querySelectorAll('.style-btn').forEach(b =>
+        b.classList.remove('active-normal','active-amber','active-rose','active-green')
+      );
+      btn.classList.add(hlColors[style].cls);
+      activeStyle = style;
+
+      const ta = document.getElementById('note-desc');
+      ta.style.background = hlColors[style].bg;
+      ta.style.color      = hlColors[style].color;
+    }
+
+    function saveNote() {
+      const title = document.getElementById('note-title').value.trim();
+      const desc  = document.getElementById('note-desc').value.trim();
+      if (!title && !desc) { document.getElementById('note-title').focus(); return; }
+
+      fetch('/notes/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: title || 'Untitled', content: desc, style: activeStyle })
+      })
+      .then(res => { if (res.ok) window.location.href = '/user_dashboard'; })
+      .catch(() => {
+        const btn = document.getElementById('save-btn');
+        btn.textContent = '✓ Saved!';
+        btn.style.background = '#f5c400';
+        btn.style.color = '#000';
+        setTimeout(() => {
+          btn.textContent = '+ Add Note';
+          btn.style.background = '#000';
+          btn.style.color = '#f5c400';
+          document.getElementById('note-title').value = '';
+          document.getElementById('note-desc').value = '';
+          document.getElementById('note-desc').style.background = '#f9f9f9';
+          document.querySelectorAll('.style-btn').forEach(b =>
+            b.classList.remove('active-normal','active-amber','active-rose','active-green')
+          );
+        }, 1200);
+      });
+    }
+  </script>
+
+</body>
+</html>
